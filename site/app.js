@@ -448,6 +448,18 @@ function bindEvents() {
 
   $("dl-story-btn").addEventListener("click", () => downloadCard("story"));
   $("dl-wide-btn").addEventListener("click", () => downloadCard("wide"));
+  const shareXEl = $("share-x-btn");
+  if (shareXEl) {
+    shareXEl.addEventListener("click", () => {
+      if (!state.result) return;
+      const url = `${window.location.origin}${window.location.pathname}?partner=${encodeURIComponent(state.result.archetype.id)}`;
+      const arch = state.result.archetype.name?.[state.lang] || state.result.archetype.name?.en || state.result.archetype.id;
+      const text = state.lang === "ko"
+        ? `내 2027 무자본 부업 DNA: "${arch}" — 45초 수익 아키타입 & 동업 시너지 진단`
+        : `My 2027 CashCode side-income DNA: "${arch}" — decode your zero-capital $1K/mo path in 45s`;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
+    });
+  }
 }
 
 renderStaticText();
