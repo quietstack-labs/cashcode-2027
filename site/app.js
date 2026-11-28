@@ -460,6 +460,18 @@ function bindEvents() {
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
     });
   }
+  const shareThreadsEl = $("share-threads-btn");
+  if (shareThreadsEl) {
+    shareThreadsEl.addEventListener("click", () => {
+      if (!state.result) return;
+      const url = `${window.location.origin}${window.location.pathname}?c=${encodeURIComponent(state.result.archetype.id)}`;
+      const arch = state.result.archetype[state.lang]?.name || state.result.archetype.en?.name || state.result.archetype.id;
+      const text = state.lang === "ko"
+        ? `내 2027 무자본 부업 DNA: "${arch}" — 45초 수익 아키타입 & 동업 시너지 진단`
+        : `My 2027 CashCode side-income DNA: "${arch}" — decode your zero-capital $1K/mo path in 45s`;
+      window.open(`https://www.threads.net/intent/post?text=${encodeURIComponent(text)}%0A${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
+    });
+  }
 }
 
 renderStaticText();

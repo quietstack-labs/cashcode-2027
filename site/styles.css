@@ -560,3 +560,30 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.kit-preview {
+  margin: 14px 0 18px;
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 12px 14px;
+  text-align: left;
+}
+.kit-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.kit-manifest {
+  margin: 8px 0 10px;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+.kit-excerpts {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.kit-excerpts li { margin-bottom: 6px; }
+.kit-ko { opacity: 0.78; font-size: 0.8rem; }
