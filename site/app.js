@@ -363,7 +363,7 @@ function renderResult() {
             <strong style="display:block;font-size:1rem;margin-bottom:6px;">${title}</strong>
             <div class="offer-price"><s>${b.price}</s>${b.salePrice}</div>
           </div>
-          <a class="btn ${idx === 0 ? "btn-primary" : "btn-ghost"}" href="${b.url}" target="_blank" rel="noopener">${t.buyNow}</a>
+          <a class="btn ${idx === 0 ? "btn-primary" : "btn-ghost"}" href="${b.url}" target="_blank" rel="noopener" data-umami-event="gumroad-click">${t.buyNow}</a>
         </div>`;
     })
     .join("");
