@@ -167,22 +167,173 @@
             Turn your archetype into live revenue this weekend
           </h2>
           <p id="offer-sub" style="margin:0;color:var(--ink-muted);font-size:0.95rem;">
-            Instant download playbooks, auto-calculating Excel/Sheets models, and ready-to-launch templates built by QuietStack Labs.
+            Start with the $0+ Free Starter Calculator or unlock the full CashCode 2027 Kit at 40% OFF ($7.20, was $12).
           </p>
-          <details class="kit-preview" open data-umami-event="kit-preview">
-            <summary id="kit-preview-summary">Peek inside the CashCode 2027 Kit (4 files · 60 EN/KO scripts · 145-formula XLSX)</summary>
-            <div class="kit-preview-body">
-              <p class="kit-manifest">ZIP includes: <strong>18p Side-Income Playbook PDF</strong> · <strong>1p Weekend Launch Wall Chart PDF</strong> · <strong>5-sheet 145-formula Unit Economics XLSX</strong> · <strong>60 EN/KO Offer &amp; Outreach Scripts CSV</strong></p>
-              <ul class="kit-excerpts">
-                <li><strong>CC-SCR-01</strong>: "Stop guessing your 2027 side hustle — decode your exact zero-capital CashCode in 45 seconds."<br><span class="kit-ko">막연한 2027 부업 고민 끝 — 45초 만에 내 무자본 수익 아키타입을 진단하세요.</span></li>
-                <li><strong>CC-SCR-02</strong>: "[The Midnight Curator Angle #2] Stop guessing your 2027 side hustle — decode your exact zero-capital CashCode in 45 seconds."<br><span class="kit-ko">[The Midnight Curator 변형 #2] 막연한 2027 부업 고민 끝 — 45초 만에 내 무자본 수익 아키타입을 진단하세요.</span></li>
-                <li><strong>CC-SCR-03</strong>: "[The Asymmetric Closer Angle #3] Stop guessing your 2027 side hustle — decode your exact zero-capital CashCode in 45 seconds."<br><span class="kit-ko">[The Asymmetric Closer 변형 #3] 막연한 2027 부업 고민 끝 — 45초 만에 내 무자본 수익 아키타입을 진단하세요.</span></li>
-              </ul>
-            </div>
-          </details>
-
           <div class="offer-grid" id="offer-grid"></div>
         </section>
+      </section>
+
+      <!-- Always-Visible Interactive Peek Inside the Kit (1-Page Sample Preview + Dual CTA) -->
+      <section class="peek-section" id="peek-inside-section" aria-label="Peek Inside the CashCode 2027 Kit">
+        <div class="peek-head">
+          <div>
+            <span class="peek-kicker" id="peek-kicker">PEEK INSIDE THE KIT · LIVE 1-PAGE SAMPLE PREVIEW</span>
+            <h2 class="peek-title" id="peek-title">Inspect real kit pages &amp; locked formulas before you download</h2>
+            <p class="peek-sub" id="peek-sub">Zero blind PDFs. Test our live unit-economics calculator sample, scan the 48-hour weekend wall chart, or copy 3 verbatim EN/KO scripts right here.</p>
+          </div>
+          <div class="peek-badges">
+            <span class="pill">Locked-Formula XLSX</span>
+            <span class="pill">1-Page Printable PDF</span>
+            <span class="pill">60 EN/KO Scripts CSV</span>
+          </div>
+        </div>
+
+        <div class="peek-tabs" role="tablist" aria-label="Kit preview tabs">
+          <button type="button" class="peek-tab active" role="tab" aria-selected="true" data-peek-tab="calc" data-umami-event="kit-preview" id="peek-tab-calc">01 · Unit Economics XLSX</button>
+          <button type="button" class="peek-tab" role="tab" aria-selected="false" data-peek-tab="sheet" data-umami-event="kit-preview" id="peek-tab-sheet">02 · 1-Page 48H Playbook</button>
+          <button type="button" class="peek-tab" role="tab" aria-selected="false" data-peek-tab="scripts" data-umami-event="kit-preview" id="peek-tab-scripts">03 · Verbatim EN/KO Scripts</button>
+        </div>
+
+        <!-- Tab 1: Interactive Unit Economics Formula Sample -->
+        <div class="peek-pane" id="peek-pane-calc" role="tabpanel">
+          <div class="peek-calc-controls">
+            <div class="peek-offer-pills" role="group" aria-label="Sample offer presets">
+              <button type="button" class="preset-btn active" data-offer="template" data-umami-event="kit-preview">OF-01 · $12 Spreadsheet Kit</button>
+              <button type="button" class="preset-btn" data-offer="audit" data-umami-event="kit-preview">OF-04 · $79 Niche Audit</button>
+              <button type="button" class="preset-btn" data-offer="retainer" data-umami-event="kit-preview">OF-07 · $350 Workflow Setup</button>
+            </div>
+            <label class="peek-slider-label" for="peek-units-slider">
+              <span id="peek-units-text">Monthly Units (Blue Input Cell): <strong id="peek-units-val">25</strong></span>
+              <input type="range" id="peek-units-slider" min="1" max="80" value="25" />
+            </label>
+          </div>
+          <div class="peek-sheet-frame">
+            <div class="peek-sheet-bar">
+              <span>CashCode_2027_48H_Unit_Economics_Calculator.xlsx · Sheet 01 (Formulas Locked)</span>
+              <span class="lock-chip">10% Fee · 25% Tax Reserve</span>
+            </div>
+            <div class="peek-metrics-grid">
+              <div class="peek-metric">
+                <span>Unit Price (Input)</span>
+                <strong id="pm-price">$12.00</strong>
+              </div>
+              <div class="peek-metric">
+                <span>Gross Revenue</span>
+                <strong id="pm-gross">$300.00</strong>
+              </div>
+              <div class="peek-metric">
+                <span>Fees + 25% Tax</span>
+                <strong id="pm-deduct">-$97.50</strong>
+              </div>
+              <div class="peek-metric highlight">
+                <span>True Take-Home Net</span>
+                <strong id="pm-net">$202.50</strong>
+              </div>
+              <div class="peek-metric">
+                <span>Effective $/Hr</span>
+                <strong id="pm-hourly">$101.25/hr</strong>
+              </div>
+              <div class="peek-metric">
+                <span>Units for $1K Net</span>
+                <strong id="pm-goal">124 units</strong>
+              </div>
+            </div>
+            <p class="peek-formula-line" id="pm-formula">Formula preview: <code>=ROUND(C13*D13*(1-$C$7)*(1-$C$6),2)</code> · Full starter XLSX includes all 10 offers + 48H Funnel Simulator.</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: 1-Page Printable 48-Hour Launch Sheet Preview -->
+        <div class="peek-pane hidden" id="peek-pane-sheet" role="tabpanel">
+          <div class="peek-page-mockup">
+            <div class="peek-page-banner">
+              <span>QUIETSTACK LABS · EDITION 2027 · 1-PAGE PRINTABLE WALL CHART</span>
+              <strong>48-Hour Zero-Capital Launch Protocol &amp; Pricing Ladder</strong>
+            </div>
+            <div class="peek-sprint-grid">
+              <div class="sprint-cell">
+                <small>FRI NIGHT · 2 HRS</small>
+                <strong>Pick 1 Painful Bottleneck</strong>
+                <p>Filter Sheet 01 for offers &ge; $50/hr net. Write a 1-sentence outcome promise.</p>
+              </div>
+              <div class="sprint-cell">
+                <small>SAT AM · 3 HRS</small>
+                <strong>Ship Minimum Viable Asset</strong>
+                <p>Build 1 locked spreadsheet or 1-page checklist. Capture real screenshots inside.</p>
+              </div>
+              <div class="sprint-cell">
+                <small>SAT PM · 2 HRS</small>
+                <strong>Wire Conversion &amp; Tax Floor</strong>
+                <p>Add inline preview proof, 25% tax sweep, and a 40% OFF checkout upsell.</p>
+              </div>
+              <div class="sprint-cell">
+                <small>SUN · 2 HRS</small>
+                <strong>Publish &amp; Collect First $1</strong>
+                <p>Ship 1 Short + 2 helpful thread replies linking your $0+ Starter Kit.</p>
+              </div>
+            </div>
+            <div class="peek-ladder-bar">
+              <span><strong>Rung 1:</strong> $0+ PWYW ($5 tip)</span>
+              <span><strong>Rung 2:</strong> $7–$19 Impulse Kit</span>
+              <span><strong>Rung 3:</strong> $79–$199 Fast Audit</span>
+              <span><strong>Rung 4:</strong> $350–$450/mo Ops</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Verbatim EN/KO Scripts Preview -->
+        <div class="peek-pane hidden" id="peek-pane-scripts" role="tabpanel">
+          <div class="peek-scripts-list">
+            <div class="peek-script-card">
+              <div class="peek-script-meta">
+                <span><strong>CC-SCR-01</strong> · Pain-First Short Hook (YouTube Shorts / Reels)</span>
+                <button type="button" class="mini-copy-btn" data-copy-script="Most 2027 side-hustles stall in week 1 because people guess prices instead of modeling net hourly take-home after fees and 25% tax. Here is the exact 10-offer sheet." data-umami-event="kit-preview">Copy EN</button>
+              </div>
+              <p class="peek-script-en">"Most 2027 side-hustles stall in week 1 because people guess prices instead of modeling net hourly take-home after fees and 25% tax. Here is the exact 10-offer sheet."</p>
+              <p class="peek-script-ko">"2027년 부업이 1주차에 멈추는 이유는 수수료·25% 세금 적립 후 실제 시급을 계산하지 않고 감으로 가격을 매기기 때문입니다. 10개 무자본 오퍼 단가표를 공개합니다."</p>
+            </div>
+            <div class="peek-script-card">
+              <div class="peek-script-meta">
+                <span><strong>CC-SCR-14</strong> · Proof-First Inline Preview Pitch (Threads / X)</span>
+                <button type="button" class="mini-copy-btn" data-copy-script="Don't buy a blind PDF. Every formula in this unit-economics workbook is locked against edits—touch only the blue input cells and see your true $1K/mo break-even in 60 seconds." data-umami-event="kit-preview">Copy EN</button>
+              </div>
+              <p class="peek-script-en">"Don't buy a blind PDF. Every formula in this unit-economics workbook is locked against edits—touch only the blue input cells and see your true $1K/mo break-even in 60 seconds."</p>
+              <p class="peek-script-ko">"속을 안 보여주는 PDF는 사지 마세요. 수식이 전부 잠겨 있어 파란 입력칸만 바꾸면 60초 만에 월 100만원 순수익 손익분기점이 자동 계산됩니다."</p>
+            </div>
+            <div class="peek-script-card">
+              <div class="peek-script-meta">
+                <span><strong>CC-SCR-29</strong> · Zero-Friction Warm Reply (Reddit / Community DM)</span>
+                <button type="button" class="mini-copy-btn" data-copy-script="Built a clean 10-offer break-even spreadsheet for this exact math (10% platform fee + 25% tax reserve baked in). Happy to share the $0+ starter link if helpful." data-umami-event="kit-preview">Copy EN</button>
+              </div>
+              <p class="peek-script-en">"Built a clean 10-offer break-even spreadsheet for this exact math (10% platform fee + 25% tax reserve baked in). Happy to share the $0+ starter link if helpful."</p>
+              <p class="peek-script-ko">"플랫폼 수수료 10%와 세금 적립 25%까지 반영한 10개 오퍼 손익분기 엑셀을 직접 만들어 두었습니다. 필요하시면 $0+ 무료 스타터 링크 공유드릴게요."</p>
+            </div>
+          </div>
+          <p class="peek-locked-caption" id="peek-locked-caption">+ 57 more EN/KO scripts (DM closers, objection replies, Gumroad upsell &amp; 90-day launch sequences) unlocked in the Full CashCode 2027 Kit.</p>
+        </div>
+
+        <!-- Dual CTA Footer Bar: $0+ Free Starter Kit vs. CYBER40 $7.20 Full Kit -->
+        <div class="dual-cta-bar" id="dual-cta-bar">
+          <div class="dual-cta-card starter">
+            <div>
+              <span class="cta-eyebrow" id="cta-starter-eyebrow">FREE LEAD MAGNET · $0+ PAY WHAT YOU WANT ($5 SUGGESTED)</span>
+              <strong class="cta-card-title" id="cta-starter-title">CashCode 48H Unit Economics Starter Kit</strong>
+              <p class="cta-card-desc" id="cta-starter-desc">Locked-formula 10-Offer Pricing XLSX + 1-Page Printable PDF Cheat Sheet. Instant ZIP, zero spam.</p>
+            </div>
+            <a id="peek-starter-cta" class="btn btn-brass" href="https://playmaster72.gumroad.com/l/cashcode-starter-2027" target="_blank" rel="noopener noreferrer" data-umami-event="starter-click">
+              Get $0+ Free Starter Kit →
+            </a>
+          </div>
+          <div class="dual-cta-card flagship">
+            <div>
+              <span class="cta-eyebrow" id="cta-full-eyebrow">CYBER WEEK 40% OFF · CODE CYBER40 AUTO-APPLIED</span>
+              <strong class="cta-card-title" id="cta-full-title">CashCode 2027 Full Kit — <s>$12</s> $7.20</strong>
+              <p class="cta-card-desc" id="cta-full-desc">18-Page 90-Day Playbook PDF + 5-Sheet 145-Formula XLSX + 60 EN/KO Scripts CSV + Weekend Wall Poster.</p>
+            </div>
+            <a id="peek-full-cta" class="btn btn-primary" href="https://playmaster72.gumroad.com/l/cashcode-2027?offer_code=CYBER40" target="_blank" rel="noopener noreferrer" data-umami-event="gumroad-click">
+              Unlock Full Kit ($7.20 · CYBER40) →
+            </a>
+          </div>
+        </div>
       </section>
     </main>
 

@@ -350,22 +350,56 @@ function renderResult() {
     synBox.classList.add("hidden");
   }
 
-  // Live Gumroad bundles (prioritize best-matched bundle for archetype)
-  const keys = [arch.bundleKey, "solopreneur", "planner", "roas"].filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
-  $("offer-grid").innerHTML = keys
-    .map((k, idx) => {
-      const b = CONFIG.liveBundles[k];
-      const title = state.lang === "ko" ? b.nameKo : b.nameEn;
-      return `
-        <div class="offer-card ${idx === 0 ? "featured" : ""}">
+  // Live Gumroad offer cards: Flagship CashCode 2027 ($7.20) + $0+ Free Starter Kit + Matched Bundle
+  const matchedKey = CONFIG.liveBundles[arch.bundleKey] ? arch.bundleKey : "solopreneur";
+  const matched = CONFIG.liveBundles[matchedKey];
+  const cards = [
+    {
+      featured: true,
+      badge: state.lang === "ko" ? "1순위 플래그십 키트 · CYBER40 40% OFF" : "FLAGSHIP FULL KIT · CYBER40 40% OFF",
+      title: state.lang === "ko" ? "CashCode 2027 풀 플레이북 & 145수식 키트" : "CashCode 2027 Full Playbook & 145-Formula Kit",
+      priceWas: CONFIG.dedicatedKitPrice || "$12",
+      priceNow: CONFIG.dedicatedKitSalePrice || "$7.20",
+      url: CONFIG.dedicatedKitUrl,
+      event: "gumroad-click",
+      btnClass: "btn-primary",
+      cta: state.lang === "ko" ? "풀 키트 받기 ($7.20) →" : "Get Full Kit ($7.20 · CYBER40) →",
+    },
+    {
+      featured: false,
+      badge: state.lang === "ko" ? "무료 스타터 · $0+ 자유결제 ($5 권장)" : "FREE STARTER · $0+ PWYW ($5 SUGGESTED)",
+      title: state.lang === "ko" ? "48시간 단가·손익분기 스타터 ZIP (XLSX + 1p PDF)" : "48H Unit Economics & 10-Offer Starter ZIP",
+      priceWas: "",
+      priceNow: "$0+",
+      url: CONFIG.starterKitUrl,
+      event: "starter-click",
+      btnClass: "btn-brass",
+      cta: state.lang === "ko" ? "$0+ 무료 스타터 받기 →" : "Get $0+ Free Starter Kit →",
+    },
+    {
+      featured: false,
+      badge: t.recommended,
+      title: state.lang === "ko" ? matched.nameKo : matched.nameEn,
+      priceWas: matched.price,
+      priceNow: matched.salePrice,
+      url: matched.url,
+      event: "gumroad-click",
+      btnClass: "btn-ghost",
+      cta: t.buyNow,
+    },
+  ];
+  $("offer-grid").innerHTML = cards
+    .map(
+      (c) => `
+        <div class="offer-card ${c.featured ? "featured" : ""}">
           <div>
-            ${idx === 0 ? `<div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--brass);font-weight:700;margin-bottom:6px;">${t.recommended}</div>` : ""}
-            <strong style="display:block;font-size:1rem;margin-bottom:6px;">${title}</strong>
-            <div class="offer-price"><s>${b.price}</s>${b.salePrice}</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--brass);font-weight:700;margin-bottom:6px;">${c.badge}</div>
+            <strong style="display:block;font-size:1rem;margin-bottom:6px;">${c.title}</strong>
+            <div class="offer-price">${c.priceWas ? `<s>${c.priceWas}</s>` : ""}${c.priceNow}</div>
           </div>
-          <a class="btn ${idx === 0 ? "btn-primary" : "btn-ghost"}" href="${b.url}" target="_blank" rel="noopener" data-umami-event="gumroad-click">${t.buyNow}</a>
-        </div>`;
-    })
+          <a class="btn ${c.btnClass}" href="${c.url}" target="_blank" rel="noopener noreferrer" data-umami-event="${c.event}">${c.cta}</a>
+        </div>`
+    )
     .join("");
 
   // Render default 16:9 preview
@@ -474,6 +508,115 @@ function bindEvents() {
   }
 }
 
+const PEEK_OFFERS = {
+  template: { price: 12, directCost: 0, hrsBase: 2.0, defaultUnits: 25 },
+  audit: { price: 79, directCost: 0, hrsBase: 1.5, perUnitHrs: 1.1, defaultUnits: 4 },
+  retainer: { price: 350, directCost: 5, hrsBase: 1.0, perUnitHrs: 4.0, defaultUnits: 2 },
+};
+let activePeekOffer = "template";
+
+function renderPeekCalculator() {
+  const slider = $("peek-units-slider");
+  if (!slider) return;
+  const offer = PEEK_OFFERS[activePeekOffer] || PEEK_OFFERS.template;
+  const units = Math.max(1, Number(slider.value) || offer.defaultUnits);
+  const feeRate = 0.10;
+  const taxRate = 0.25;
+  const gross = offer.price * units;
+  const fee = gross * feeRate;
+  const direct = offer.directCost * units;
+  const preTax = Math.max(0, gross - fee - direct);
+  const tax = preTax * taxRate;
+  const net = preTax - tax;
+  const totalHrs = offer.perUnitHrs ? offer.hrsBase + offer.perUnitHrs * units : offer.hrsBase;
+  const hourly = totalHrs > 0 ? net / totalHrs : 0;
+  const netPerUnit = Math.max(0.01, (offer.price * (1 - feeRate) - offer.directCost) * (1 - taxRate));
+  const unitsFor1k = Math.ceil(1000 / netPerUnit);
+
+  $("peek-units-val").textContent = String(units);
+  $("pm-price").textContent = `$${offer.price.toFixed(2)}`;
+  $("pm-gross").textContent = `$${gross.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  $("pm-deduct").textContent = `-$${(fee + direct + tax).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  $("pm-net").textContent = `$${net.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  $("pm-hourly").textContent = `$${hourly.toFixed(2)}/hr`;
+  $("pm-goal").textContent = `${unitsFor1k} ${state.lang === "ko" ? "건" : "units"}`;
+}
+
+function renderPeekI18n() {
+  const isKo = state.lang === "ko";
+  if ($("peek-kicker")) $("peek-kicker").textContent = isKo ? "키트 내부 미리보기 · 1페이지 인터랙티브 샘플" : "PEEK INSIDE THE KIT · LIVE 1-PAGE SAMPLE PREVIEW";
+  if ($("peek-title")) $("peek-title").textContent = isKo ? "다운로드 전 실제 엑셀 수식·1페이지 시트·스크립트를 먼저 확인하세요" : "Inspect real kit pages & locked formulas before you download";
+  if ($("peek-sub")) $("peek-sub").textContent = isKo ? "속을 안 보여주는 PDF는 없습니다. 잠금 수식 단가 계산기, 48시간 런칭 1페이지 시트, 한·영 실전 스크립트 3종을 바로 체험해 보세요." : "Zero blind PDFs. Test our live unit-economics calculator sample, scan the 48-hour weekend wall chart, or copy 3 verbatim EN/KO scripts right here.";
+  if ($("peek-tab-calc")) $("peek-tab-calc").textContent = isKo ? "01 · 단가·손익분기 XLSX" : "01 · Unit Economics XLSX";
+  if ($("peek-tab-sheet")) $("peek-tab-sheet").textContent = isKo ? "02 · 1페이지 48H 시트" : "02 · 1-Page 48H Playbook";
+  if ($("peek-tab-scripts")) $("peek-tab-scripts").textContent = isKo ? "03 · 한·영 실전 스크립트" : "03 · Verbatim EN/KO Scripts";
+  if ($("cta-starter-eyebrow")) $("cta-starter-eyebrow").textContent = isKo ? "무료 스타터 리드마그넷 · $0+ 자유결제 ($5 권장)" : "FREE LEAD MAGNET · $0+ PAY WHAT YOU WANT ($5 SUGGESTED)";
+  if ($("cta-starter-title")) $("cta-starter-title").textContent = isKo ? "CashCode 48시간 단가 계산기 스타터 ZIP" : "CashCode 48H Unit Economics Starter Kit";
+  if ($("cta-starter-desc")) $("cta-starter-desc").textContent = isKo ? "10개 오퍼 잠금 수식 XLSX + 1페이지 인쇄용 PDF 치트시트. 즉시 ZIP 다운로드." : "Locked-formula 10-Offer Pricing XLSX + 1-Page Printable PDF Cheat Sheet. Instant ZIP, zero spam.";
+  if ($("peek-starter-cta")) {
+    $("peek-starter-cta").href = CONFIG.starterKitUrl;
+    $("peek-starter-cta").textContent = isKo ? "$0+ 무료 스타터 받기 →" : "Get $0+ Free Starter Kit →";
+  }
+  if ($("cta-full-eyebrow")) $("cta-full-eyebrow").textContent = isKo ? "사이버 위크 40% 할인 · CYBER40 자동 적용" : "CYBER WEEK 40% OFF · CODE CYBER40 AUTO-APPLIED";
+  if ($("cta-full-title")) $("cta-full-title").innerHTML = isKo ? "CashCode 2027 풀 키트 — <s>$12</s> $7.20" : "CashCode 2027 Full Kit — <s>$12</s> $7.20";
+  if ($("cta-full-desc")) $("cta-full-desc").textContent = isKo ? "18p 90일 플레이북 PDF + 5시트 145수식 XLSX + 한·영 60개 스크립트 CSV + 주말 런칭 포스터." : "18-Page 90-Day Playbook PDF + 5-Sheet 145-Formula XLSX + 60 EN/KO Scripts CSV + Weekend Wall Poster.";
+  if ($("peek-full-cta")) {
+    $("peek-full-cta").href = CONFIG.dedicatedKitUrl;
+    $("peek-full-cta").textContent = isKo ? "풀 키트 받기 ($7.20 · CYBER40) →" : "Unlock Full Kit ($7.20 · CYBER40) →";
+  }
+  renderPeekCalculator();
+}
+
+function initPeekInside() {
+  document.querySelectorAll(".peek-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.peekTab;
+      document.querySelectorAll(".peek-tab").forEach((b) => {
+        const active = b.dataset.peekTab === target;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      ["calc", "sheet", "scripts"].forEach((name) => {
+        const pane = $(`peek-pane-${name}`);
+        if (pane) pane.classList.toggle("hidden", name !== target);
+      });
+    });
+  });
+
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activePeekOffer = btn.dataset.offer;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      const slider = $("peek-units-slider");
+      if (slider && PEEK_OFFERS[activePeekOffer]) {
+        slider.value = String(PEEK_OFFERS[activePeekOffer].defaultUnits);
+      }
+      renderPeekCalculator();
+    });
+  });
+
+  const slider = $("peek-units-slider");
+  if (slider) slider.addEventListener("input", renderPeekCalculator);
+
+  document.querySelectorAll(".mini-copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyScript || "");
+        showToast(UI[state.lang].copied);
+      } catch {
+        showToast(UI[state.lang].copied);
+      }
+    });
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => renderPeekI18n());
+  });
+
+  renderPeekI18n();
+}
+
 renderStaticText();
 renderQuestion();
 bindEvents();
+initPeekInside();

@@ -8,6 +8,12 @@ export const CONFIG = {
   // Live on Gumroad (id pegwwd, /l/cashcode-2027) since 2026-11-29
   kitLive: true,
   dedicatedKitUrl: "https://playmaster72.gumroad.com/l/cashcode-2027?offer_code=CYBER40",
+  // EXP-03 PWYW $0+ Starter Kit link placeholder (slug: cashcode-starter-2027)
+  starterKitUrl: "https://playmaster72.gumroad.com/l/cashcode-starter-2027",
+  starterKitPrice: "$0+ PWYW",
+  starterKitSuggested: "$5 suggested",
+  dedicatedKitPrice: "$12",
+  dedicatedKitSalePrice: "$7.20",
   liveBundles: {
     solopreneur: {
       nameEn: "Solopreneur OS Vault (24 Templates)",
