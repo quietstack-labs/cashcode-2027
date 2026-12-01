@@ -15,5 +15,5 @@ QUICK START (10 MINUTES):
 - Open the Excel/Google Sheets tracker, fill yellow input cells on Sheet 02.
 - Print the 1-Page Weekend Launch Blueprint and ship your first checkout URL in 48h.
 
-More 2027 Kits (40% off during Cyber Week with code CYBER40):
+More 2027 Kits:
 https://quietstack-labs.github.io/

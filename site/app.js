@@ -29,7 +29,6 @@ const UI = {
     cardSub: "Export a crisp PNG for Instagram Stories, Threads, or X. Current income is never shown.",
     dlStory: "Download 9:16 Story PNG",
     dlWide: "Download 16:9 X/Threads PNG",
-    offerBadge: "CYBER WEEK 40% OFF · CODE CYBER40 AUTO-APPLIED",
     offerTitle: "Turn your archetype into live revenue this weekend",
     offerSub: "Instant download playbooks, auto-calculating Excel/Sheets models, and ready-to-launch templates built by QuietStack Labs.",
     buyNow: "Get Instant Access →",
@@ -66,10 +65,9 @@ const UI = {
     cardSub: "인스타 스토리·스레드·X에 바로 올릴 수 있는 고해상도 PNG 카드입니다. 현재 연봉·소득은 절대 노출되지 않습니다.",
     dlStory: "9:16 스토리 PNG 저장",
     dlWide: "16:9 X/스레드 PNG 저장",
-    offerBadge: "사이버 위크 40% 할인 · CYBER40 자동 적용",
     offerTitle: "이번 주말 바로 실행으로 옮기는 실전 키트",
-    offerSub: "QuietStack Labs의 즉시 다운로드 플레이북, 자동 수식 엑셀/구글 시트, 실행 템플릿을 40% 할인가로 바로 시작하세요.",
-    buyNow: "40% 할인가로 즉시 받기 →",
+    offerSub: "QuietStack Labs의 즉시 다운로드 플레이북, 자동 수식 엑셀/구글 시트, 실행 템플릿을 바로 시작하세요.",
+    buyNow: "즉시 받기 →",
     recommended: "내 아키타입 1순위 추천",
     copied: "클립보드에 복사되었습니다",
     compareNotice: (name) => `2인 시너지 비교 모드: 8문항을 완료하면 [${name}]님과의 합작 시너지 점수가 계산됩니다.`,
@@ -122,7 +120,6 @@ function renderStaticText() {
   $("card-sub").textContent = t.cardSub;
   $("dl-story-btn").textContent = t.dlStory;
   $("dl-wide-btn").textContent = t.dlWide;
-  $("offer-badge").textContent = t.offerBadge;
   $("offer-title").textContent = t.offerTitle;
   $("offer-sub").textContent = t.offerSub;
 
@@ -350,26 +347,24 @@ function renderResult() {
     synBox.classList.add("hidden");
   }
 
-  // Live Gumroad offer cards: Flagship CashCode 2027 ($7.20) + $0+ Free Starter Kit + Matched Bundle
+  // Live Gumroad offer cards: Flagship CashCode 2027 ($12) + $0+ Free Starter Kit + Matched Bundle
   const matchedKey = CONFIG.liveBundles[arch.bundleKey] ? arch.bundleKey : "solopreneur";
   const matched = CONFIG.liveBundles[matchedKey];
   const cards = [
     {
       featured: true,
-      badge: state.lang === "ko" ? "1순위 플래그십 키트 · CYBER40 40% OFF" : "FLAGSHIP FULL KIT · CYBER40 40% OFF",
+      badge: state.lang === "ko" ? "1순위 플래그십 키트" : "FLAGSHIP FULL KIT",
       title: state.lang === "ko" ? "CashCode 2027 풀 플레이북 & 145수식 키트" : "CashCode 2027 Full Playbook & 145-Formula Kit",
-      priceWas: CONFIG.dedicatedKitPrice || "$12",
-      priceNow: CONFIG.dedicatedKitSalePrice || "$7.20",
+      priceNow: CONFIG.dedicatedKitPrice || "$12",
       url: CONFIG.dedicatedKitUrl,
       event: "gumroad-click",
       btnClass: "btn-primary",
-      cta: state.lang === "ko" ? "풀 키트 받기 ($7.20) →" : "Get Full Kit ($7.20 · CYBER40) →",
+      cta: state.lang === "ko" ? "풀 키트 받기 ($12) →" : "Get Full Kit ($12) →",
     },
     {
       featured: false,
       badge: state.lang === "ko" ? "무료 스타터 · $0+ 자유결제 ($5 권장)" : "FREE STARTER · $0+ PWYW ($5 SUGGESTED)",
       title: state.lang === "ko" ? "48시간 단가·손익분기 스타터 ZIP (XLSX + 1p PDF)" : "48H Unit Economics & 10-Offer Starter ZIP",
-      priceWas: "",
       priceNow: "$0+",
       url: CONFIG.starterKitUrl,
       event: "starter-click",
@@ -380,8 +375,7 @@ function renderResult() {
       featured: false,
       badge: t.recommended,
       title: state.lang === "ko" ? matched.nameKo : matched.nameEn,
-      priceWas: matched.price,
-      priceNow: matched.salePrice,
+      priceNow: matched.price,
       url: matched.url,
       event: "gumroad-click",
       btnClass: "btn-ghost",
@@ -395,7 +389,7 @@ function renderResult() {
           <div>
             <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--brass);font-weight:700;margin-bottom:6px;">${c.badge}</div>
             <strong style="display:block;font-size:1rem;margin-bottom:6px;">${c.title}</strong>
-            <div class="offer-price">${c.priceWas ? `<s>${c.priceWas}</s>` : ""}${c.priceNow}</div>
+            <div class="offer-price">${c.priceNow}</div>
           </div>
           <a class="btn ${c.btnClass}" href="${c.url}" target="_blank" rel="noopener noreferrer" data-umami-event="${c.event}">${c.cta}</a>
         </div>`
@@ -557,12 +551,11 @@ function renderPeekI18n() {
     $("peek-starter-cta").href = CONFIG.starterKitUrl;
     $("peek-starter-cta").textContent = isKo ? "$0+ 무료 스타터 받기 →" : "Get $0+ Free Starter Kit →";
   }
-  if ($("cta-full-eyebrow")) $("cta-full-eyebrow").textContent = isKo ? "사이버 위크 40% 할인 · CYBER40 자동 적용" : "CYBER WEEK 40% OFF · CODE CYBER40 AUTO-APPLIED";
-  if ($("cta-full-title")) $("cta-full-title").innerHTML = isKo ? "CashCode 2027 풀 키트 — <s>$12</s> $7.20" : "CashCode 2027 Full Kit — <s>$12</s> $7.20";
+  if ($("cta-full-title")) $("cta-full-title").innerHTML = isKo ? "CashCode 2027 풀 키트 — $12" : "CashCode 2027 Full Kit — $12";
   if ($("cta-full-desc")) $("cta-full-desc").textContent = isKo ? "18p 90일 플레이북 PDF + 5시트 145수식 XLSX + 한·영 60개 스크립트 CSV + 주말 런칭 포스터." : "18-Page 90-Day Playbook PDF + 5-Sheet 145-Formula XLSX + 60 EN/KO Scripts CSV + Weekend Wall Poster.";
   if ($("peek-full-cta")) {
     $("peek-full-cta").href = CONFIG.dedicatedKitUrl;
-    $("peek-full-cta").textContent = isKo ? "풀 키트 받기 ($7.20 · CYBER40) →" : "Unlock Full Kit ($7.20 · CYBER40) →";
+    $("peek-full-cta").textContent = isKo ? "풀 키트 받기 ($12) →" : "Unlock Full Kit ($12) →";
   }
   renderPeekCalculator();
 }

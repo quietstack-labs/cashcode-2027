@@ -4,7 +4,6 @@ export const CONFIG = {
   siteUrl: "https://quietstack-labs.github.io/cashcode-2027/",
   repoUrl: "https://github.com/quietstack-labs/cashcode-2027",
   hubUrl: "https://quietstack-labs.github.io/",
-  offerCode: "CYBER40",
   // Live on Gumroad (id pegwwd, /l/cashcode-2027) since 2026-11-29
   kitLive: true,
   dedicatedKitUrl: "https://quietstack-labs.github.io/cashcode-2027/",
@@ -13,34 +12,29 @@ export const CONFIG = {
   starterKitPrice: "$0+ PWYW",
   starterKitSuggested: "$5 suggested",
   dedicatedKitPrice: "$12",
-  dedicatedKitSalePrice: "$7.20",
   liveBundles: {
     solopreneur: {
       nameEn: "Solopreneur OS Vault (24 Templates)",
       nameKo: "솔로프리너 OS 볼트 (실행 템플릿 24종)",
       price: "$19",
-      salePrice: "$11.40",
       url: "https://quietstack-labs.github.io/",
     },
     planner: {
       nameEn: "2027 Life & Money Planner",
       nameKo: "2027 라이프 & 머니 플래너",
       price: "$9",
-      salePrice: "$5.40",
       url: "https://quietstack-labs.github.io/calendar-2027/",
     },
     roas: {
       nameEn: "E-Commerce Profit & ROAS Kit",
       nameKo: "이커머스 마진 & ROAS 수익 계산 키트",
       price: "$15",
-      salePrice: "$9.00",
       url: "https://margin-roas-kit.pages.dev/",
     },
     fatecard: {
       nameEn: "FateCard 2027 Fortune Playbook",
       nameKo: "2027 페이스카드 운세·재물 플레이북",
       price: "$12",
-      salePrice: "$7.20",
       url: "https://fatecard-2027.pages.dev/",
     },
   },

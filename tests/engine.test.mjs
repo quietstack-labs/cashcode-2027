@@ -54,7 +54,7 @@ test("computeSynergy handles distinct and identical pairs", () => {
   assert.equal(same.score, 76);
 });
 
-test("config live bundles all include CYBER40 and valid Gumroad URLs", () => {
+test("config live bundles have valid URLs", () => {
   for (const [k, b] of Object.entries(CONFIG.liveBundles)) {
     assert.match(b.url, /^https:\/\/[a-z0-9.-]+\.(github\.io|pages\.dev|gumroad\.com)\//, `Valid URL for ${k}`);
   }
@@ -68,7 +68,8 @@ test("EXP-03 Peek-Inside Kit Preview, Dual CTA, Umami events & brand separation"
   assert.ok(html.includes('id="peek-inside-section"'), "Peek-Inside section exists");
   assert.ok(html.includes('data-peek-tab="calc"') && html.includes('data-peek-tab="sheet"') && html.includes('data-peek-tab="scripts"'), "All 3 preview tabs exist");
   assert.doesNotMatch(html, /playmaster72|\/l\/cashcode/, "retired kit links removed");
-  assert.ok(html.includes("$7.20") && html.includes("$0+"), "Dual pricing ($0+ and $7.20) shown");
+  assert.ok(html.includes("$12") && html.includes("$0+"), "Dual pricing ($0+ and $12) shown");
+  assert.doesNotMatch(html + js, /cyber|\$7\.20/i, "ended sale removed");
   const combined = (html + "\n" + js).toLowerCase();
   for (const forbidden of ["cipherhouse", "crypto", "usdc", "x402", "bitcoin", "ethereum", "web3"]) {
     assert.ok(!combined.includes(forbidden), `Brand separation violation: found ${forbidden}`);

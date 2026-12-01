@@ -9,7 +9,7 @@
 - **File:** `release/cashcode-2027-v1.0.zip`
 
 ## Description
-CYBER WEEK 40% OFF (Through Dec 2): Use code CYBER40 at checkout — $7.20 (was $12). Instant download (5 files in ZIP): 18-Page Editorial Playbook PDF + 5-Sheet Auto-Formula Unit Economics XLSX + 60 EN/KO Scripts CSV + 1-Page Weekend Launch Poster PDF + README. Try the free 45s diagnostic preview first at quietstack-labs.github.io/cashcode-2027/.
+$12. Instant download (5 files in ZIP): 18-Page Editorial Playbook PDF + 5-Sheet Auto-Formula Unit Economics XLSX + 60 EN/KO Scripts CSV + 1-Page Weekend Launch Poster PDF + README. Try the free 45s diagnostic preview first at quietstack-labs.github.io/cashcode-2027/.
 
 Turn your 45-second CashCode 2027 archetype into a real $1,000-$3,000/month side-income engine with $0 startup capital.
 

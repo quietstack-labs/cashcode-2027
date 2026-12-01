@@ -664,7 +664,7 @@ def build_scripts_csv():
         ("Objection Handler", "Checkout FAQ", "No coding or startup capital needed — every workbook runs in free Google Sheets or Excel.", "코딩이나 초기 자본금이 전혀 필요 없습니다. 무료 구글 시트와 엑셀에서 바로 동작합니다."),
         ("Objection Handler", "Checkout FAQ", "Only have 5 hours/week? Start on Sheet 04's 2+2+1 weekly schedule designed for full-time workers.", "주 5시간뿐이라면? 직장인을 위한 2+2+1 anti-burnout 주간 스케줄부터 바로 시작하세요."),
         ("RFP Reply", "Inbound Only", "Saw your public brief for [problem]. I recorded a 60-second teardown with 3 quick wins you can keep either way.", "공개하신 [과제] 공고 확인했습니다. 계약 여부와 무관하게 바로 적용할 수 있는 3가지 개선안을 1페이지로 정리해 드립니다."),
-        ("Cross-Sell Footer", "PDF / README", "Loved this guide? Unlock the matching 2027 Life & Money Planner with 40% off using code CYBER40.", "이 가이드가 도움이 되셨나요? 2027 라이프 & 머니 플래너도 코드 CYBER40으로 40% 할인받아 보세요."),
+        ("Cross-Sell Footer", "PDF / README", "Loved this guide? Unlock the matching 2027 Life & Money Planner.", "이 가이드가 도움이 되셨나요? 2027 라이프 & 머니 플래너도 확인해 보세요."),
     ]
     # Expand across archetypes & channels cleanly to 60 unique, actionable bilingual rows
     archetype_names = [a[1] for a in ARCHETYPES_FULL]
@@ -782,7 +782,7 @@ def build_readme_and_listing():
         "- Jump directly to your archetype chapter (Pages 4-11 of the Playbook).\n"
         "- Open the Excel/Google Sheets tracker, fill yellow input cells on Sheet 02.\n"
         "- Print the 1-Page Weekend Launch Blueprint and ship your first checkout URL in 48h.\n\n"
-        "More 2027 Kits (40% off during Cyber Week with code CYBER40):\n"
+        "More 2027 Kits:\n"
         "https://quietstack-labs.github.io/\n",
         encoding="utf-8",
     )

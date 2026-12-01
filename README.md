@@ -4,7 +4,7 @@ Free, zero-server, bilingual (EN/KO) interactive diagnostic that decodes your ze
 
 - **Live App:** https://quietstack-labs.github.io/cashcode-2027/
 - **Storefront Hub:** https://quietstack-labs.github.io/
-- **Pro Playbook Kit ($12, CYBER40 eligible):** `release/cashcode-2027-v1.0.zip`
+- **Pro Playbook Kit ($12):** `release/cashcode-2027-v1.0.zip`
 
 ## Test & Build
 
