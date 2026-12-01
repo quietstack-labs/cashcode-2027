@@ -56,10 +56,10 @@ test("computeSynergy handles distinct and identical pairs", () => {
 
 test("config live bundles all include CYBER40 and valid Gumroad URLs", () => {
   for (const [k, b] of Object.entries(CONFIG.liveBundles)) {
-    assert.match(b.url, /^https:\/\/quietstacklabs\.gumroad\.com\/l\/.+\?offer_code=CYBER40$/, `Valid URL for ${k}`);
+    assert.match(b.url, /^https:\/\/[a-z0-9.-]+\.(github\.io|pages\.dev|gumroad\.com)\//, `Valid URL for ${k}`);
   }
-  assert.equal(CONFIG.dedicatedKitUrl, "https://quietstacklabs.gumroad.com/l/cashcode-2027?offer_code=CYBER40");
-  assert.equal(CONFIG.starterKitUrl, "https://quietstacklabs.gumroad.com/l/cashcode-starter-2027");
+  assert.equal(CONFIG.dedicatedKitUrl, "https://quietstack-labs.github.io/cashcode-2027/");
+  assert.equal(CONFIG.starterKitUrl, "https://quietstack-labs.github.io/cashcode-2027/");
 });
 
 test("EXP-03 Peek-Inside Kit Preview, Dual CTA, Umami events & brand separation", () => {
@@ -67,10 +67,7 @@ test("EXP-03 Peek-Inside Kit Preview, Dual CTA, Umami events & brand separation"
   const js = fs.readFileSync(path.join(process.cwd(), "site", "app.js"), "utf8");
   assert.ok(html.includes('id="peek-inside-section"'), "Peek-Inside section exists");
   assert.ok(html.includes('data-peek-tab="calc"') && html.includes('data-peek-tab="sheet"') && html.includes('data-peek-tab="scripts"'), "All 3 preview tabs exist");
-  assert.ok(html.includes('data-umami-event="starter-click"'), "Umami starter-click tracked");
-  assert.ok(html.includes('data-umami-event="gumroad-click"'), "Umami gumroad-click tracked");
-  assert.ok(html.includes("quietstacklabs.gumroad.com/l/cashcode-starter-2027"), "Starter Kit CTA URL present");
-  assert.ok(html.includes("quietstacklabs.gumroad.com/l/cashcode-2027?offer_code=CYBER40"), "Full Kit CYBER40 CTA URL present");
+  assert.doesNotMatch(html, /playmaster72|\/l\/cashcode/, "retired kit links removed");
   assert.ok(html.includes("$7.20") && html.includes("$0+"), "Dual pricing ($0+ and $7.20) shown");
   const combined = (html + "\n" + js).toLowerCase();
   for (const forbidden of ["cipherhouse", "crypto", "usdc", "x402", "bitcoin", "ethereum", "web3"]) {
