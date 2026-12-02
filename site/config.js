@@ -4,37 +4,37 @@ export const CONFIG = {
   siteUrl: "https://quietstack-labs.github.io/cashcode-2027/",
   repoUrl: "https://github.com/quietstack-labs/cashcode-2027",
   hubUrl: "https://quietstack-labs.github.io/",
-  // Live on Gumroad (id pegwwd, /l/cashcode-2027) since 2026-11-29
+  // 2026-12-03: CashCode kit no longer sold; paid card points to the published AI Agent Company Kit
   kitLive: true,
-  dedicatedKitUrl: "https://quietstack-labs.github.io/cashcode-2027/",
+  dedicatedKitUrl: "https://quietstacklabs.gumroad.com/l/agent-company-kit",
   // EXP-03 PWYW $0+ Starter Kit link placeholder (slug: cashcode-starter-2027)
-  starterKitUrl: "https://quietstack-labs.github.io/cashcode-2027/",
+  starterKitUrl: "https://quietstack-labs.github.io/#year-end",
   starterKitPrice: "$0+ PWYW",
   starterKitSuggested: "$5 suggested",
-  dedicatedKitPrice: "$12",
+  dedicatedKitPrice: "$29",
   liveBundles: {
     solopreneur: {
       nameEn: "Solopreneur OS Vault (24 Templates)",
       nameKo: "솔로프리너 OS 볼트 (실행 템플릿 24종)",
-      price: "$19",
+      price: "Free",
       url: "https://quietstack-labs.github.io/",
     },
     planner: {
       nameEn: "2027 Life & Money Planner",
       nameKo: "2027 라이프 & 머니 플래너",
-      price: "$9",
+      price: "Free",
       url: "https://quietstack-labs.github.io/calendar-2027/",
     },
     roas: {
       nameEn: "E-Commerce Profit & ROAS Kit",
       nameKo: "이커머스 마진 & ROAS 수익 계산 키트",
-      price: "$15",
+      price: "Free",
       url: "https://margin-roas-kit.pages.dev/",
     },
     fatecard: {
       nameEn: "FateCard 2027 Fortune Playbook",
       nameKo: "2027 페이스카드 운세·재물 플레이북",
-      price: "$12",
+      price: "Free",
       url: "https://fatecard-2027.pages.dev/",
     },
   },

@@ -31,7 +31,7 @@ const UI = {
     dlWide: "Download 16:9 X/Threads PNG",
     offerTitle: "Turn your archetype into live revenue this weekend",
     offerSub: "Instant download playbooks, auto-calculating Excel/Sheets models, and ready-to-launch templates built by QuietStack Labs.",
-    buyNow: "Get Instant Access →",
+    buyNow: "Open free tool →",
     recommended: "BEST MATCH FOR YOUR ARCHETYPE",
     copied: "Copied to clipboard",
     compareNotice: (name) => `Co-Builder Challenge active: Finish your 8 questions to score synergy with ${name}.`,
@@ -67,7 +67,7 @@ const UI = {
     dlWide: "16:9 X/스레드 PNG 저장",
     offerTitle: "이번 주말 바로 실행으로 옮기는 실전 키트",
     offerSub: "QuietStack Labs의 즉시 다운로드 플레이북, 자동 수식 엑셀/구글 시트, 실행 템플릿을 바로 시작하세요.",
-    buyNow: "즉시 받기 →",
+    buyNow: "무료 도구 열기 →",
     recommended: "내 아키타입 1순위 추천",
     copied: "클립보드에 복사되었습니다",
     compareNotice: (name) => `2인 시너지 비교 모드: 8문항을 완료하면 [${name}]님과의 합작 시너지 점수가 계산됩니다.`,
@@ -353,23 +353,24 @@ function renderResult() {
   const cards = [
     {
       featured: true,
-      badge: state.lang === "ko" ? "1순위 플래그십 키트" : "FLAGSHIP FULL KIT",
-      title: state.lang === "ko" ? "CashCode 2027 풀 플레이북 & 145수식 키트" : "CashCode 2027 Full Playbook & 145-Formula Kit",
-      priceNow: CONFIG.dedicatedKitPrice || "$12",
+      badge: state.lang === "ko" ? "유료 키트 · QuietStack Labs" : "PAID KIT · QUIETSTACK LABS",
+      title: state.lang === "ko" ? "AI 에이전트 컴퍼니 키트 (영문)" : "AI Agent Company Kit: run a side business with a small AI agent team",
+      priceNow: CONFIG.dedicatedKitPrice || "$29",
       url: CONFIG.dedicatedKitUrl,
       event: "gumroad-click",
       btnClass: "btn-primary",
-      cta: state.lang === "ko" ? "풀 키트 받기 ($12) →" : "Get Full Kit ($12) →",
+      product: "agent-company-kit",
+      cta: state.lang === "ko" ? "키트 보기 ($29) →" : "Get the kit ($29) →",
     },
     {
       featured: false,
-      badge: state.lang === "ko" ? "무료 스타터 · $0+ 자유결제 ($5 권장)" : "FREE STARTER · $0+ PWYW ($5 SUGGESTED)",
-      title: state.lang === "ko" ? "48시간 단가·손익분기 스타터 ZIP (XLSX + 1p PDF)" : "48H Unit Economics & 10-Offer Starter ZIP",
-      priceNow: "$0+",
+      badge: state.lang === "ko" ? "무료 · 가입 없음" : "FREE · NO SIGN-UP",
+      title: state.lang === "ko" ? "연말 무료 도구 모음 (세금·마진·임대)" : "Free year-end tools (tax, margin, rental)",
+      priceNow: state.lang === "ko" ? "무료" : "Free",
       url: CONFIG.starterKitUrl,
-      event: "starter-click",
+      event: "related-click",
       btnClass: "btn-brass",
-      cta: state.lang === "ko" ? "$0+ 무료 스타터 받기 →" : "Get $0+ Free Starter Kit →",
+      cta: state.lang === "ko" ? "무료 도구 열기 →" : "Open free tools →",
     },
     {
       featured: false,
@@ -377,7 +378,7 @@ function renderResult() {
       title: state.lang === "ko" ? matched.nameKo : matched.nameEn,
       priceNow: matched.price,
       url: matched.url,
-      event: "gumroad-click",
+      event: "related-click",
       btnClass: "btn-ghost",
       cta: t.buyNow,
     },
@@ -391,7 +392,7 @@ function renderResult() {
             <strong style="display:block;font-size:1rem;margin-bottom:6px;">${c.title}</strong>
             <div class="offer-price">${c.priceNow}</div>
           </div>
-          <a class="btn ${c.btnClass}" href="${c.url}" target="_blank" rel="noopener noreferrer" data-umami-event="${c.event}">${c.cta}</a>
+          <a class="btn ${c.btnClass}" href="${c.url}" target="_blank" rel="noopener noreferrer" data-umami-event="${c.event}" data-umami-event-source="cashcode-offer"${c.product ? ` data-umami-event-product="${c.product}"` : ""}>${c.cta}</a>
         </div>`
     )
     .join("");
@@ -544,18 +545,18 @@ function renderPeekI18n() {
   if ($("peek-tab-calc")) $("peek-tab-calc").textContent = isKo ? "01 · 단가·손익분기 XLSX" : "01 · Unit Economics XLSX";
   if ($("peek-tab-sheet")) $("peek-tab-sheet").textContent = isKo ? "02 · 1페이지 48H 시트" : "02 · 1-Page 48H Playbook";
   if ($("peek-tab-scripts")) $("peek-tab-scripts").textContent = isKo ? "03 · 한·영 실전 스크립트" : "03 · Verbatim EN/KO Scripts";
-  if ($("cta-starter-eyebrow")) $("cta-starter-eyebrow").textContent = isKo ? "무료 스타터 리드마그넷 · $0+ 자유결제 ($5 권장)" : "FREE LEAD MAGNET · $0+ PAY WHAT YOU WANT ($5 SUGGESTED)";
-  if ($("cta-starter-title")) $("cta-starter-title").textContent = isKo ? "CashCode 48시간 단가 계산기 스타터 ZIP" : "CashCode 48H Unit Economics Starter Kit";
-  if ($("cta-starter-desc")) $("cta-starter-desc").textContent = isKo ? "10개 오퍼 잠금 수식 XLSX + 1페이지 인쇄용 PDF 치트시트. 즉시 ZIP 다운로드." : "Locked-formula 10-Offer Pricing XLSX + 1-Page Printable PDF Cheat Sheet. Instant ZIP, zero spam.";
+  if ($("cta-starter-eyebrow")) $("cta-starter-eyebrow").textContent = isKo ? "무료 · 가입 없음" : "FREE · NO SIGN-UP";
+  if ($("cta-starter-title")) $("cta-starter-title").textContent = isKo ? "연말 무료 도구 모음" : "Free year-end tools";
+  if ($("cta-starter-desc")) $("cta-starter-desc").textContent = isKo ? "1099 세금 정리, 마진·ROAS, 임대 감가상각 계산기. 가입 없음." : "1099 tax organizer, margin & ROAS, rental depreciation calculators. No sign-up.";
   if ($("peek-starter-cta")) {
     $("peek-starter-cta").href = CONFIG.starterKitUrl;
-    $("peek-starter-cta").textContent = isKo ? "$0+ 무료 스타터 받기 →" : "Get $0+ Free Starter Kit →";
+    $("peek-starter-cta").textContent = isKo ? "무료 도구 열기 →" : "Open free tools →";
   }
-  if ($("cta-full-title")) $("cta-full-title").innerHTML = isKo ? "CashCode 2027 풀 키트 — $12" : "CashCode 2027 Full Kit — $12";
-  if ($("cta-full-desc")) $("cta-full-desc").textContent = isKo ? "18p 90일 플레이북 PDF + 5시트 145수식 XLSX + 한·영 60개 스크립트 CSV + 주말 런칭 포스터." : "18-Page 90-Day Playbook PDF + 5-Sheet 145-Formula XLSX + 60 EN/KO Scripts CSV + Weekend Wall Poster.";
+  if ($("cta-full-title")) $("cta-full-title").innerHTML = isKo ? "AI 에이전트 컴퍼니 키트 — $29" : "AI Agent Company Kit — $29";
+  if ($("cta-full-desc")) $("cta-full-desc").textContent = isKo ? "작은 AI 에이전트 팀으로 부업을 굴리는 역할·루프·중단 규칙 (영문, AI 에이전트 제작 명시)." : "Roles, loops and kill rules for running a side business with a small AI agent team (AI-agent-made, labelled as such).";
   if ($("peek-full-cta")) {
     $("peek-full-cta").href = CONFIG.dedicatedKitUrl;
-    $("peek-full-cta").textContent = isKo ? "풀 키트 받기 ($12) →" : "Unlock Full Kit ($12) →";
+    $("peek-full-cta").textContent = isKo ? "키트 보기 ($29) →" : "Get the kit ($29) →";
   }
   renderPeekCalculator();
 }

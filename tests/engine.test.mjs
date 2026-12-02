@@ -58,8 +58,8 @@ test("config live bundles have valid URLs", () => {
   for (const [k, b] of Object.entries(CONFIG.liveBundles)) {
     assert.match(b.url, /^https:\/\/[a-z0-9.-]+\.(github\.io|pages\.dev|gumroad\.com)\//, `Valid URL for ${k}`);
   }
-  assert.equal(CONFIG.dedicatedKitUrl, "https://quietstack-labs.github.io/cashcode-2027/");
-  assert.equal(CONFIG.starterKitUrl, "https://quietstack-labs.github.io/cashcode-2027/");
+  assert.equal(CONFIG.dedicatedKitUrl, "https://quietstacklabs.gumroad.com/l/agent-company-kit");
+  assert.equal(CONFIG.starterKitUrl, "https://quietstack-labs.github.io/#year-end");
 });
 
 test("EXP-03 Peek-Inside Kit Preview, Dual CTA, Umami events & brand separation", () => {
